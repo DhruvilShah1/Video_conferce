@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import VideoGrid from "../components/VideoGrid";
-import { socket } from "../services/socket";
+import { socket, socketConfigurationError } from "../services/socket";
 
 const emitWithAck = (event, payload) =>
   new Promise((resolve, reject) => {
@@ -308,6 +308,11 @@ export default function Meeting() {
   const joinMeeting = async () => {
     const currentRoomId = roomId.trim();
     const currentUserName = userName.trim();
+
+    if (socketConfigurationError) {
+      setStatus(socketConfigurationError);
+      return;
+    }
 
     if (!currentUserName || !currentRoomId) {
       setStatus("Enter your name and room ID");
