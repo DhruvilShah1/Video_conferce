@@ -15,9 +15,11 @@ available on HTTPS deployments and on localhost during development.
 
 ## Deploy the frontend to Vercel
 
-1. Import the repository into Vercel and set **Root Directory** to `frontend`.
-2. Vercel uses `npm run build` and publishes `dist` (configured in
-   `vercel.json`).
+1. Import the repository into Vercel. Set **Root Directory** to the repository
+   root or `frontend` (never `backend`).
+2. The root `vercel.json` builds `frontend` when using the repository root.
+   If **Root Directory** is `frontend`, its `vercel.json` builds and publishes
+   `dist`.
 3. Add the project environment variable `VITE_SOCKET_URL` with the public HTTPS
    URL of the backend, for example `https://meet-api.example.com`.
 4. Redeploy after setting the environment variable.
